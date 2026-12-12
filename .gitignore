@@ -42,3 +42,8 @@ next-env.d.ts
 
 
 /inspo-assets
+
+# Cloudflare Wrangler
+.wrangler/
+.dev.vars*
+!.dev.vars.example
