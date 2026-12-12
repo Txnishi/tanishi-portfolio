@@ -8,11 +8,10 @@ export default function BackgroundGrid() {
 
   // Tweak this to make the grid squares larger or smaller
   const CELL_SIZE = 65
-  const MAX_GRID_WIDTH = 800
 
   useEffect(() => {
     const calculateGrid = () => {
-      const availableWidth = Math.min(window.innerWidth * 0.9, MAX_GRID_WIDTH)
+      const availableWidth = window.innerWidth + CELL_SIZE * 2
       const availableHeight = window.innerHeight * 1.1
 
       const columns = Math.floor(availableWidth / CELL_SIZE)
@@ -42,6 +41,12 @@ export default function BackgroundGrid() {
   useEffect(() => {
     if (gridDimensions.columns > 0 && gridDimensions.rows > 0) {
       // 2. V4 Animation Syntax: animate(target, parameters)
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document
+          .querySelectorAll<HTMLElement>(".grid-dot")
+          .forEach((dot) => (dot.style.opacity = "1"))
+        return
+      }
       animate(".grid-dot", {
         scale: [0, 1],
         opacity: [0, 1],
@@ -63,8 +68,7 @@ export default function BackgroundGrid() {
   return (
     <div
       ref={containerRef}
-      // Dark theme background. Swap 'bg-slate-950' for 'bg-white' if you prefer light mode!
-      className="fixed items-center justify-center inset-0 z-[-1] overflow-hidden bg-white pointer-events-none"
+      className="fixed items-center justify-center inset-0 z-[-1] overflow-hidden pointer-events-none"
       style={{
         display: "grid",
         gridTemplateColumns: `repeat(${gridDimensions.columns}, ${CELL_SIZE}px)`,
@@ -74,8 +78,7 @@ export default function BackgroundGrid() {
       {cells.map((_, i) => (
         <div
           key={i}
-          // The borders create the grid lines. Swap 'border-white/10' for 'border-gray-200' for light mode.
-          className={`relative border-gray-200 
+          className={`relative border-line
             ${(i + 1) % gridDimensions.columns !== 0 ? "border-r" : ""}
             ${i < (gridDimensions.rows - 1) * gridDimensions.columns ? "border-b" : ""}
         `}
@@ -85,7 +88,7 @@ export default function BackgroundGrid() {
           {(i + 1) % gridDimensions.columns !== 0 &&
             i < (gridDimensions.rows - 1) * gridDimensions.columns && (
               <div
-                className="grid-dot absolute rounded-full bg-gray-600 z-10" // Swap to 'bg-gray-800' for light mode
+                className="grid-dot absolute rounded-full bg-line z-10"
                 style={{
                   width: "4px",
                   height: "4px",

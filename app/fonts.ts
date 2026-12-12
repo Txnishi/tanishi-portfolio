@@ -1,51 +1,17 @@
-import {
-  Indie_Flower,
-  Marcellus,
-  Mansalva,
-  Caveat_Brush,
-  Homemade_Apple,
-  The_Girl_Next_Door,
-  La_Belle_Aurore,
-} from "next/font/google"
+import { Geist, La_Belle_Aurore, Pixelify_Sans } from "next/font/google"
 
-export const indie = Indie_Flower({
+export const hand = La_Belle_Aurore({
   subsets: ["latin"],
   weight: "400",
-  variable: "--font-indie",
+  variable: "--font-hand-src",
 })
 
-export const marcellus = Marcellus({
+export const pixel = Pixelify_Sans({
   subsets: ["latin"],
-  weight: "400",
-  variable: "--font-marcellus",
+  variable: "--font-pixel-src",
 })
 
-export const mansalva = Mansalva({
+export const body = Geist({
   subsets: ["latin"],
-  weight: "400",
-  variable: "--font-mansalva",
-})
-
-export const caveat_brush = Caveat_Brush({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-caveat-brush",
-})
-
-export const homemade_apple = Homemade_Apple({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-homemade-apple",
-})
-
-export const the_girl_next_door = The_Girl_Next_Door({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-the-girl-next-door",
-})
-
-export const la_belle_aurore = La_Belle_Aurore({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-la-belle-aurore",
+  variable: "--font-body-src",
 })

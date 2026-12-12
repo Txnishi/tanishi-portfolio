@@ -1,79 +1,87 @@
-import {
-  indie,
-  marcellus,
-  mansalva,
-  caveat_brush,
-  homemade_apple,
-  the_girl_next_door,
-  la_belle_aurore,
-} from "@/app/fonts"
-// import flower from "/images/floral-design-flowerpot-pixel.jpg"
-// import flowerPixel from "/images/transparent-flower-pixel.png"
-// import pinkFlower from "/images/pink-pixel-flower-Photoroom.png"
-// import marioFlower from "/images/mario-flower-pixel-Photoroom.png"
-// import resumeIcon from "/images/resume-cute-icon-Photoroom.png"
+import Image from "next/image"
+import CurrentlyLikely from "@/components/CurrentlyLikely"
+import { site } from "@/data/site"
 
 export default function Hero() {
   return (
-    <section className=" flex items-center min-h-screen justify-center ">
-      <div className="p-10 min-w-2xl px-20 text-center space-y-4">
-        <div className="flex items-center">
-          <div className="relative group">
-            <img
+    <section className="grid items-center gap-14 py-12 md:min-h-[calc(100svh-7rem)] md:grid-cols-[1.15fr_1fr] md:gap-8">
+      <div>
+        <div className="flex items-end gap-4">
+          <div className="group relative h-24 w-20 shrink-0">
+            <Image
               src="/images/mario-flower-pixel-Photoroom.png"
-              alt="mario-flower"
-              className="h-30 absolute top-2.5 group-hover:hidden"
+              alt=""
+              fill
+              unoptimized
+              className="pixelated object-contain group-hover:opacity-0"
             />
-            <img
+            <Image
               src="/images/excited-mario-pixel-flower.png"
-              alt="excited-mario-flower"
-              className="h-30 group-hover:animate-bounce"
+              alt=""
+              fill
+              unoptimized
+              className="pixelated object-contain opacity-0 group-hover:animate-bounce group-hover:opacity-100"
             />
           </div>
-          <p
-            className={`text-5xl w-1/2 font-bold bg-white inline-block ${la_belle_aurore.className} `}
-          >
-            Hi , I&apos;m
-          </p>
+          <p className="font-hand text-4xl sm:text-5xl">Hi, I&apos;m</p>
         </div>
-
-        <div className="flex items-center justify-center gap-10">
-          <h1
-            className={`text-6xl mt-2 pt-1 bg-white font-bold ${la_belle_aurore.className}`}
-          >
-            Tanishi Devlal
-          </h1>
-          <img
-            src="/images/pink-pixel-flower-Photoroom.png"
-            alt="pink-pixel-flower"
-            className="h-24"
-          />
-        </div>
-
-        <div className="flex items-center justify-center">
-          <button
-            className={`px-4 py-2 rounded-lg border-2 border-gray-400 hover:bg-gray-100 bg-white hover:cursor-pointer transition ${marcellus.className} `}
-          >
-            Open for Hire
-            <span className="h-3 w-3 ml-1.5 rounded-full bg-green-500 inline-block border-2 border-black"></span>
-          </button>
-
-          <img
-            src="/images/resume-cute-icon-Photoroom.png"
-            alt="resume-cute-icon"
-            className="h-20 mx-4 mt-6 -rotate-8 hover:animate-bounce hover:cursor-pointer"
-          />
-        </div>
-
-        <p
-          className={`mt-6 bg-pink-200 py-3 px-4 mx-auto w-fit rounded-lg ${indie.className} `}
-        >
-          I make Pixel Perfect React Applications!
+        <h1 className="mt-3 font-hand text-[clamp(3.6rem,9vw,6.5rem)] leading-[1.05]">
+          {site.name}
+        </h1>
+        <p className="mt-4 max-w-md text-lg leading-relaxed">
+          {site.role}. I make pixel-perfect React applications, and the parts
+          behind them that you don&apos;t see.
         </p>
-        {/* 
-        <img src={flower.src} alt="flower-pots" />
-        <img src={flowerPixel.src} alt="pixel-flower" />
-        */}
+        <div className="mt-8 flex flex-wrap items-center gap-6">
+          <a href="#contact" className="pixel-btn flex items-center gap-2.5">
+            Open for hire
+            <span className="size-3 border-2 border-ink bg-green-500" />
+          </a>
+          {site.resume && (
+            <a href={site.resume} className="flex items-center gap-2 font-pixel">
+              <Image
+                src="/images/resume-cute-icon-Photoroom.png"
+                alt=""
+                width={64}
+                height={64}
+                className="-rotate-8 transition-transform hover:rotate-0"
+              />
+              Resume
+            </a>
+          )}
+        </div>
+        <CurrentlyLikely />
+      </div>
+
+      <div className="relative mx-auto w-full max-w-sm pb-10 md:max-w-md">
+        <Image
+          src="/watercolor/vine.webp"
+          alt=""
+          width={640}
+          height={1264}
+          className="absolute -right-10 -top-16 w-44 rotate-12 lg:-right-16 lg:w-52"
+        />
+        <figure className="polaroid relative w-[86%] -rotate-3 p-4 pb-3">
+          <span className="tape -top-4 left-1/3 -rotate-3 bg-[#f4b6c2]" />
+          <Image
+            src="/watercolor/portrait.webp"
+            alt="Drawn portrait of Tanishi smiling in a field of yellow flowers"
+            width={800}
+            height={841}
+            priority
+            sizes="(min-width: 768px) 380px, 80vw"
+          />
+          <figcaption className="pt-3 pr-16 text-center font-hand text-2xl">
+            hello from the garden
+          </figcaption>
+        </figure>
+        <Image
+          src="/watercolor/coffee.webp"
+          alt=""
+          width={640}
+          height={736}
+          className="absolute -bottom-2 right-0 w-28 sm:w-44"
+        />
       </div>
     </section>
   )

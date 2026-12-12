@@ -1,31 +1,16 @@
 import type { Metadata } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
-import {
-  indie,
-  marcellus,
-  mansalva,
-  caveat_brush,
-  homemade_apple,
-  the_girl_next_door,
-  la_belle_aurore,
-} from "./fonts"
+import { body, hand, pixel } from "./fonts"
 import "./globals.css"
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-})
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-})
-
 export const metadata: Metadata = {
-  title: "Tanishi Devlal - Portfolio",
+  title: "Tanishi Devlal, full stack developer",
   description:
-    "this is my portfolio website built with Next.js 13 and Tailwind CSS",
+    "Portfolio of Tanishi Devlal, a full stack developer. Open for hire.",
 }
+
+// Runs before first paint so the saved theme never flashes.
+const themeScript = `try{var t=localStorage.getItem("theme")}catch(e){}
+document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")`
 
 export default function RootLayout({
   children,
@@ -33,13 +18,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${indie.variable} ${marcellus.variable} ${mansalva.variable} ${caveat_brush.variable} ${homemade_apple.variable} ${the_girl_next_door.variable} ${la_belle_aurore.variable}`}
+      suppressHydrationWarning
+      className={`${hand.variable} ${pixel.variable} ${body.variable}`}
     >
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-      </body>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="antialiased">{children}</body>
     </html>
   )
 }
