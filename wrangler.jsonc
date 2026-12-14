@@ -14,4 +14,8 @@
   "observability": {
     "enabled": true,
   },
+  "routes": [
+    { "pattern": "tanishidevlal.com", "custom_domain": true },
+    { "pattern": "www.tanishidevlal.com", "custom_domain": true },
+  ],
 }
